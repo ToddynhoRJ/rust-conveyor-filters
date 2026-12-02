@@ -6,7 +6,7 @@ A branch `toddy` tem as mudanças; a `main` acompanha o original.
 
 ## O que muda em relação ao original
 
-- **Stream Deck.** Em *My Filters*, o botão **Stream Deck** baixa um perfil
+- **Stream Deck.** Em _My Filters_, o botão **Stream Deck** baixa um perfil
   (`.streamDeckProfile`). Dois cliques no arquivo e o Stream Deck importa.
   - Cada filtro vira uma tecla com o ícone do item. A tecla usa a ação **Texto**
     nativa no modo colar: com a tela do conveyor aberta no jogo, apertar a tecla
@@ -31,6 +31,25 @@ A branch `toddy` tem as mudanças; a `main` acompanha o original.
   `public/items` em vez do CDN do original.
 - **Banco sem contas de demonstração.** `bun run db:seed-base` põe só
   categorias, itens e tags (o `db:seed` original precisa do Clerk).
+
+## Kits prontos
+
+Um kit é um conjunto de filtros em pastas, escrito em código e gravado numa
+conta por script. O kit `rivals` (`src/lib/kits/rivals.ts`) tem os 58 filtros
+da logística da base do clã: começo, triagem da doca, fornalhas, armas,
+roupas por peça, ferramentas, abastecer (bancadas, TC, química, reciclar) e
+kits de locker.
+
+- `src/lib/kits/rivals.test.ts` confere os itens, os ícones, o limite de 30
+  entradas e que nenhum item cai em dois filtros da mesma estação (os filtros
+  de uma estação puxam do mesmo baú e disputariam o item).
+- Gravar numa conta: `bun run kit:apply rivals toddy`. Pode rodar de novo:
+  filtro que o kit já gravou fica como está (eles têm `[kit:rivals/...]` no
+  fim da descrição). Com `--update`, reescreve esses filtros com o que está no
+  código. `--dry-run` só mostra o que faria. Filtros que não são do kit nunca
+  são tocados.
+- O script usa o `DATABASE_URL` do ambiente; pra produção, aponte pro banco
+  `rcf` no ToddyLab (mesmo túnel da porta 5436).
 
 ## Rodar local
 
