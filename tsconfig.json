@@ -24,6 +24,15 @@
     "paths": {
       "@/*": [
         "./src/*"
+      ],
+      "@clerk/nextjs": [
+        "./src/lib/auth-shim/client.tsx"
+      ],
+      "@clerk/nextjs/server": [
+        "./src/lib/auth-shim/server.ts"
+      ],
+      "@clerk/backend": [
+        "./src/lib/auth-shim/backend.ts"
       ]
     },
     "target": "ES2017"
