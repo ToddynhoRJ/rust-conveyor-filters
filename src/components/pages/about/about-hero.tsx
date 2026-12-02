@@ -10,15 +10,26 @@ const STEAM_ID = steamConfig.STEAM_ID;
 const RUST_APP_ID = 252490;
 const STEAM_OWNED_GAMES_URL = `https://api.steampowered.com/IPlayerService/GetOwnedGames/v0001/?key=${STEAM_API_KEY}&steamid=${STEAM_ID}&format=json`;
 
+async function getRustHours(): Promise<number> {
+  // Without STEAM_API_KEY (self-hosted builds) Steam answers with an HTML
+  // error page; the copy below already falls back to "too many".
+  if (!STEAM_API_KEY) return 0;
+  try {
+    const data = await fetch(STEAM_OWNED_GAMES_URL, {
+      next: { revalidate: 86400 }, // Cache for 1 day
+    });
+    const json: SteamApiResponse = await data.json();
+    return Math.floor(
+      (json.response.games.find((game) => game.appid === RUST_APP_ID)
+        ?.playtime_forever ?? 0) / 60,
+    );
+  } catch {
+    return 0;
+  }
+}
+
 export async function AboutHero() {
-  const data = await fetch(STEAM_OWNED_GAMES_URL, {
-    next: { revalidate: 86400 }, // Cache for 1 day
-  });
-  const json: SteamApiResponse = await data.json();
-  const gameHours = Math.floor(
-    (json.response.games.find((game) => game.appid === RUST_APP_ID)
-      ?.playtime_forever ?? 0) / 60,
-  );
+  const gameHours = await getRustHours();
 
   return (
     <div className='py-16 lg:py-24'>

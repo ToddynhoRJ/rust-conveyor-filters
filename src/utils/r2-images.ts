@@ -14,7 +14,12 @@ export function getR2ImageUrl(
   version?: string | null,
 ): string {
   const query = version ? `?v=${version}` : "";
-  if (process.env.NODE_ENV === "development") {
+  // Self-hosted forks serve the icons bundled in public/ instead of the
+  // upstream CDN.
+  if (
+    process.env.NODE_ENV === "development" ||
+    process.env.NEXT_PUBLIC_SELF_HOSTED === "true"
+  ) {
     return `/items/${size}/${imageName}${query}`;
   }
   return `https://cdn.rustconveyorfilters.com/items/${size}/${imageName}${query}`;

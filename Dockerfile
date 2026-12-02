@@ -29,9 +29,15 @@ ARG NEXT_PUBLIC_PAYNOW_ENABLED
 ENV NEXT_PUBLIC_PAYNOW_ENABLED=$NEXT_PUBLIC_PAYNOW_ENABLED
 ARG STEAM_ID
 ENV STEAM_ID=$STEAM_ID
+ARG NEXT_PUBLIC_SELF_HOSTED
+ENV NEXT_PUBLIC_SELF_HOSTED=$NEXT_PUBLIC_SELF_HOSTED
 
+# DATABASE_URL (optional secret): pages prerendered at build time read the
+# database. Self-hosted builds pass it as a secret so it never lands in a layer.
 RUN --mount=type=secret,id=STEAM_API_KEY \
-    STEAM_API_KEY=$(cat /run/secrets/STEAM_API_KEY) \
+    --mount=type=secret,id=DATABASE_URL \
+    STEAM_API_KEY=$(cat /run/secrets/STEAM_API_KEY 2>/dev/null) \
+    DATABASE_URL=${DATABASE_URL:-$(cat /run/secrets/DATABASE_URL 2>/dev/null)} \
     bun run build
 
 FROM node:24.15.0-slim AS runner

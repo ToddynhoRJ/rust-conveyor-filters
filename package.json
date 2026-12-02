@@ -29,6 +29,7 @@
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
     "db:seed": "bun run src/db/seed",
+    "db:seed-base": "bun run src/db/seed-base.ts",
     "db:setup": "bun db:migrate && bun db:seed",
     "db:studio": "drizzle-kit studio",
     "items:update": "bun run ./src/scripts/items/update.ts",
